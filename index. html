@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicken Road Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10151f;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{
+ max-width:450px;margin:auto;
+ background:#1c2635;padding:22px;
+ border-radius:20px;border:1px solid #38485d;
+}
+h1{text-align:center;color:#ffc247}
+.sub{text-align:center;color:#9daec4}
+label{display:block;margin-top:18px;margin-bottom:8px}
+input,select{
+ width:100%;padding:13px;border-radius:9px;
+ background:#101824;color:white;
+ border:1px solid #52657b;font-size:16px;
+}
+button{
+ width:100%;padding:14px;margin-top:15px;
+ border:0;border-radius:10px;
+ background:#e9a52c;color:#151515;
+ font-size:16px;font-weight:bold;
+}
+.secondary{background:#35465b;color:white}
+.result{
+ margin-top:20px;padding:18px;
+ background:#101824;border-radius:12px;
+ text-align:center;line-height:1.7;
+}
+.chicken{text-align:center;font-size:65px;margin:15px}
+.small{font-size:12px;color:#aab8c9;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🐔 CHICKEN ROAD</h1>
+<p class="sub">Virtual Game Simulator</p>
+
+<div class="chicken">🐔</div>
+
+<label>Select Difficulty</label>
+<select id="mode">
+<option value="Easy">Easy</option>
+<option value="Medium">Medium</option>
+<option value="Hard">Hard</option>
+</select>
+
+<label>Game Timing (seconds)</label>
+<input id="timing" type="number" value="30" min="1">
+
+<label>Virtual Bet Points</label>
+<input id="bet" type="number" value="100" min="1">
+
+<button onclick="simulate()">START SIMULATION</button>
+<button class="secondary" onclick="resetGame()">RESET</button>
+
+<div class="result" id="result">
+Waiting to start simulation...
+</div>
+
+<p class="small">
+DEMO ONLY: Random simulation, not a real-game
+prediction. No guaranteed wins or betting signals.
+</p>
+</div>
+
+<script>
+function simulate(){
+ const mode=document.getElementById("mode").value;
+ const timing=Number(document.getElementById("timing").value);
+ const bet=Number(document.getElementById("bet").value);
+ const result=document.getElementById("result");
+
+ if(!Number.isInteger(timing)||timing<1||
+    !Number.isFinite(bet)||bet<=0){
+  result.innerHTML="Please enter valid timing and virtual points.";
+  return;
+ }
+
+ // Illustrative random outcomes for the simulator only
+ const chances={Easy:0.75,Medium:0.50,Hard:0.30};
+ const won=Math.random()<chances[mode];
+ const stop=Math.max(1,Math.min(10,
+   Math.floor(timing/5)||1));
+
+ result.innerHTML=`
+ <h2>${won?"🟢 DEMO WIN":"🔴 DEMO LOSS"}</h2>
+ <p>Mode: ${mode}</p>
+ <p>Timing: ${timing} seconds</p>
+ <p>Virtual points: ${bet}</p>
+ <p>Demo stopping level: ${stop}</p>
+ <h3>${won?"Simulation successful!":"Simulation ended!"}</h3>
+ <p>Random result: ${won?"Win":"Loss"}</p>
+ `;
+}
+
+function resetGame(){
+ document.getElementById("result").innerHTML=
+ "Waiting to start simulation...";
+ document.getElementById("timing").value=30;
+ document.getElementById("bet").value=100;
+ document.getElementById("mode").value="Easy";
+}
+</script>
+</body>
+</html>
